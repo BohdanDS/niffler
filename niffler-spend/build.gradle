@@ -26,6 +26,8 @@ dependencies {
     testImplementation("org.mockito:mockito-junit-jupiter:${project.ext.mockitoVersion}") {
         exclude group: "org.junit.jupiter"
     }
+    testImplementation "org.wiremock:wiremock:${project.ext.wiremockVersion}"
+    testImplementation "org.wiremock:wiremock-jetty12:${project.ext.wiremockVersion}"
 }
 
 jib {

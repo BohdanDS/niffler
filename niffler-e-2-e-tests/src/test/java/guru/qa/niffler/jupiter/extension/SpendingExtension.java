@@ -1,10 +1,11 @@
 package guru.qa.niffler.jupiter.extension;
 
-import guru.qa.niffler.api.SpendApiClient;
-import guru.qa.niffler.jupiter.annotation.Spending;
+import guru.qa.niffler.jupiter.annotation.meta.User;
 import guru.qa.niffler.model.CategoryJson;
 import guru.qa.niffler.model.CurrencyValues;
 import guru.qa.niffler.model.SpendJson;
+import guru.qa.niffler.service.SpendDBClient;
+import guru.qa.niffler.utils.RandomDataUtils;
 import org.junit.jupiter.api.extension.*;
 import org.junit.platform.commons.support.AnnotationSupport;
 
@@ -14,31 +15,34 @@ public class SpendingExtension implements BeforeEachCallback, ParameterResolver 
 
     public static final ExtensionContext.Namespace NAMESPACE = ExtensionContext.Namespace.create(SpendingExtension.class);
 
-    private final SpendApiClient spendApiClient = new SpendApiClient();
-
+    private final SpendDBClient spendDBClient = new SpendDBClient();
     @Override
     public void beforeEach(ExtensionContext context) throws Exception {
-        AnnotationSupport.findAnnotation(context.getRequiredTestMethod(), Spending.class)
-                .ifPresent(anno -> {
+        AnnotationSupport.findAnnotation(context.getRequiredTestMethod(), User.class)
+                .ifPresent(anno ->
+                {
+                    if (anno.spendings().length>0){
                     SpendJson spend = new SpendJson(
                             null,
                             new Date(),
                             new CategoryJson(
                                     null,
-                                    anno.category(),
+                                    RandomDataUtils.randomCategoryName(),
                                     anno.username(),
                                     false
                             ),
                             CurrencyValues.RUB,
-                            anno.amount(),
-                            anno.description(),
+                            anno.spendings()[0].amount(),
+                            anno.spendings()[0].description(),
                             anno.username()
                     );
                     context.getStore(NAMESPACE).put(
                             context.getUniqueId(),
-                            spendApiClient.createSpend(spend)
+                            spendDBClient.createSpend(spend)
                     );
+                    }
                 });
+
     }
 
     @Override

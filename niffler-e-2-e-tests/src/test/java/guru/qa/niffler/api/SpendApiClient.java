@@ -95,6 +95,8 @@ public class SpendApiClient {
         } catch (IOException e){
             throw new AssertionError(e);
         }
+        System.out.println(response);
+        System.out.println("123");
         assertEquals(200, response.code());
         return response.body();
     }
