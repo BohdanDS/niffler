@@ -16,7 +16,6 @@ public class SpendingWebTest {
   private static final Config CFG = Config.getInstance();
 
   @Spending(
-      username = "Bohdanqq",
       category = "Обучение",
       description = "Обучение Advanced 2.0",
       amount = 79990

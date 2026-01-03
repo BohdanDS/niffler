@@ -34,7 +34,7 @@ public interface SpendApi {
     @POST("internal/categories/add")
     Call<CategoryJson> createCategory(@Body CategoryJson category);
 
-    @POST("internal/categories/update")
+    @PATCH("internal/categories/update")
     Call<CategoryJson> updateCategory(@Body CategoryJson category);
 
     @POST("internal/categories/all")

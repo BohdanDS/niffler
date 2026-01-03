@@ -3,10 +3,12 @@ package guru.qa.niffler.test.web;
 
 import com.codeborne.selenide.Selenide;
 import guru.qa.niffler.jupiter.extension.BrowserExtension;
+import guru.qa.niffler.jupiter.extension.TestMethodContextExtension;
 import guru.qa.niffler.page.LoginPage;
 import guru.qa.niffler.page.MainPage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.ExtensionContext;
 
 @ExtendWith(BrowserExtension.class)
 public class LoginWebTest {
@@ -28,7 +30,7 @@ public class LoginWebTest {
 
     @Test
     public void loginWithBadCredentials(){
-        Selenide.open("http://127.0.0.1:9000/login");
+        ExtensionContext context = TestMethodContextExtension.context();
         loginPage.login(USER_NAME, INVALID_PASSWORD);
         loginPage.validationMessageIsDisplayed();
 

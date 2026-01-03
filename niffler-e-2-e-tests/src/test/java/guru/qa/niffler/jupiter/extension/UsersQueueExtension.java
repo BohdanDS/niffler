@@ -61,12 +61,15 @@ public class UsersQueueExtension implements BeforeEachCallback, AfterEachCallbac
         }
     }
 
-    Map<UserType, StaticUser> usersMap = new HashMap<>();
+
 
     @Override
     public void beforeEach(ExtensionContext context) throws Exception {
+        Map<UserType, StaticUser> usersMap = new HashMap<>();
 
-        List<Parameter> parameters = Arrays.stream(context.getRequiredTestMethod().getParameters()).filter(parameter -> AnnotationSupport.isAnnotated(parameter, UserType.class)).toList();
+        List<Parameter> parameters = Arrays.stream(context.getRequiredTestMethod().getParameters()).
+                filter(parameter -> AnnotationSupport.isAnnotated(parameter, UserType.class) &&
+                        parameter.getType().isAssignableFrom(StaticUser.class)).toList();
 
         parameters.forEach(parameter -> {
             UserType userType = parameter.getAnnotation(UserType.class);
